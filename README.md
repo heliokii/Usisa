@@ -10,6 +10,12 @@ Checks suspicious messages, links and screenshots for scams in the Philippines.
 ![Node.js 24+](https://img.shields.io/badge/Node.js-24%2B-5FA04E?logo=nodedotjs&logoColor=white)
 ![Languages: English, Filipino](https://img.shields.io/badge/languages-English%20%7C%20Filipino-4A44C9)
 
+| Check | Verdict | Learn |
+|---|---|---|
+| <img src="design/screenshots/home.jpg" alt="Check tab with four ways to check and the SMS protection switch" width="240"> | <img src="design/screenshots/verdict.jpg" alt="A Dangerous verdict with its advice and three reasons" width="240"> | <img src="design/screenshots/learn.jpg" alt="Learn tab with the golden rules and red-flag cards" width="240"> |
+
+Taken from the web preview with a made-up sample message.
+
 ## Why use this
 
 - Check a pasted message, a link, a screenshot, a photo, or content shared from another app.
