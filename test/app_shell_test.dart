@@ -103,4 +103,35 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(find.text('Awtomatikong proteksyon sa SMS'), findsOneWidget);
   });
+
+  testWidgets('Back closes a Learn article, then returns to Check before leaving the app', (tester) async {
+    tester.view.physicalSize = const Size(412, 915);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(const UsisaApp());
+    Future<void> settle() async {
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+    }
+
+    Future<void> back() async {
+      await tester.binding.handlePopRoute();
+      await settle();
+    }
+
+    int tab() => tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex;
+
+    await settle();
+    await tester.tap(find.byType(NavigationDestination).at(2));
+    await settle();
+    await tester.tap(find.text('Read the guide'));
+    await settle();
+
+    await back();
+    expect(tab(), 2);
+    expect(find.text('Read the guide'), findsOneWidget);
+    await back();
+    expect(tab(), 0);
+  });
 }
+

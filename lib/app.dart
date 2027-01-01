@@ -415,7 +415,16 @@ class _ShellState extends State<_Shell> {
         systemNavigationBarColor: Colors.white,
         systemNavigationBarIconBrightness: Brightness.dark,
       ),
-      child: Scaffold(
+      // Back on History, Learn or Settings returns to Check before it can leave the app.
+      // An open Learn article pops first: this runs before the tab's own handler, while it can still pop.
+      child: PopScope(
+        canPop: _tab == 0,
+        onPopInvokedWithResult: (didPop, _) {
+          if (didPop || (_tab == 2 && (_learnNav.currentState?.canPop() ?? false))) return;
+          ReadAloud.stopAll();
+          setState(() => _tab = 0);
+        },
+        child: Scaffold(
         body: ListenableBuilder(
           listenable: widget.sms,
           builder: (context, _) => FadeIndexedStack(
@@ -496,6 +505,7 @@ class _ShellState extends State<_Shell> {
             ],
           ),
         ),
+      ),
       ),
     );
   }
