@@ -96,6 +96,9 @@ class PrimaryPillButton extends StatelessWidget {
   }
 }
 
+/// Text this big (1.5x and up) needs pinned and side-by-side controls to stack and scroll instead.
+bool hasLargeText(BuildContext context) => MediaQuery.textScalerOf(context).scale(16) >= 24;
+
 /// The top bar of a full page: wordmark, then the tagline in spaced capitals, over a hairline.
 class PageBar extends StatelessWidget {
   const PageBar({super.key});
@@ -154,6 +157,7 @@ class BackLink extends StatelessWidget {
 
 /// The layout every check page shares: wordmark bar, "Back to check", eyebrow, big title and intro,
 /// the page's own content, then a centred footnote and the main button pinned at the bottom.
+/// With large text the footnote and button scroll with the page, so they can't crowd it out.
 class CheckPage extends StatelessWidget {
   const CheckPage({
     super.key,
@@ -177,6 +181,18 @@ class CheckPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final tt = Theme.of(context).textTheme;
+    final pinned = !hasLargeText(context);
+    final footer = [
+      if (footnote != null) ...[
+        Text(
+          footnote!,
+          textAlign: TextAlign.center,
+          style: tt.bodySmall?.copyWith(color: UsisaColors.inkMuted, height: 1.5),
+        ),
+        const SizedBox(height: 12),
+      ],
+      ?button,
+    ];
     // Dark status-bar icons over the lavender page.
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark.copyWith(statusBarColor: Colors.transparent),
@@ -213,27 +229,15 @@ class CheckPage extends StatelessWidget {
                       Text(intro, style: tt.bodyLarge?.copyWith(color: UsisaColors.inkMuted)),
                       const SizedBox(height: 24),
                       ...children,
+                      if (!pinned && footer.isNotEmpty) ...[const SizedBox(height: 24), ...footer],
                     ],
                   ),
                 ),
               ),
-              if (footnote != null || button != null)
+              if (pinned && footer.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(24, 4, 24, 16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      if (footnote != null) ...[
-                        Text(
-                          footnote!,
-                          textAlign: TextAlign.center,
-                          style: tt.bodySmall?.copyWith(color: UsisaColors.inkMuted, height: 1.5),
-                        ),
-                        const SizedBox(height: 12),
-                      ],
-                      ?button,
-                    ],
-                  ),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: footer),
                 ),
             ],
           ),

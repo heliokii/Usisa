@@ -61,7 +61,11 @@ Future<void> checkLink(WidgetTester tester, String link) async {
   await tester.pump();
   await tester.enterText(find.byType(TextField), link);
   await tester.pump();
-  await tester.tap(find.textContaining(RegExp(r'^Check (message|link|screenshot)$')));
+  // Large text also moves the button into the scrolling page.
+  final button = find.textContaining(RegExp(r'^Check (message|link|screenshot)$'));
+  await tester.ensureVisible(button);
+  await tester.pump();
+  await tester.tap(button);
   await settle(tester);
 }
 

@@ -151,10 +151,13 @@ class _PasteScreenState extends State<PasteScreen> {
       style: tt.bodyLarge,
       decoration: InputDecoration(
         hintText: _link ? l.linkHint : l.pasteHint,
-        hintStyle: tt.bodyLarge?.copyWith(color: UsisaColors.inkMuted.withValues(alpha: .7)),
+        hintStyle: tt.bodyLarge?.copyWith(color: UsisaColors.inkMuted),
         border: InputBorder.none,
         counterText: '',
-        isCollapsed: true,
+        // The one-line link field pads itself so the whole of it is a 48dp touch target.
+        isCollapsed: !_link,
+        isDense: _link,
+        contentPadding: _link ? const EdgeInsets.symmetric(vertical: 12) : null,
       ),
     );
     return CheckPage(
@@ -172,7 +175,7 @@ class _PasteScreenState extends State<PasteScreen> {
       children: [
         Text(_link ? l.linkLabel : l.messageLabel, style: tt.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
         const SizedBox(height: 10),
-        if (_link)
+        if (_link && !hasLargeText(context))
           Container(
             decoration: fieldDecoration(focused: _focus.hasFocus),
             padding: const EdgeInsets.fromLTRB(20, 6, 6, 6),
@@ -188,7 +191,7 @@ class _PasteScreenState extends State<PasteScreen> {
             ),
           ),
           const SizedBox(height: 6),
-          ListenableBuilder(
+          if (!_link) ListenableBuilder(
             listenable: _text,
             builder: (context, _) => Row(
               children: [

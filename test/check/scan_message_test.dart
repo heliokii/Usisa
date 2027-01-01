@@ -26,7 +26,11 @@ Future<void> pasteAndCheck(WidgetTester tester, String text) async {
   await tester.pump();
   await tester.enterText(find.byType(TextField), text);
   await tester.pump();
-  await tester.tap(find.textContaining(RegExp(r'^Check (message|link|screenshot)$')));
+  // Large text also moves the button into the scrolling page.
+  final button = find.textContaining(RegExp(r'^Check (message|link|screenshot)$'));
+  await tester.ensureVisible(button);
+  await tester.pump();
+  await tester.tap(button);
   await tester.pump();
   await tester.pump(const Duration(seconds: 1));
 }
