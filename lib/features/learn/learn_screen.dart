@@ -119,7 +119,7 @@ class _GoldenCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final tt = Theme.of(context).textTheme;
-    return PressScale(
+    return Semantics(button: true, child: PressScale(
       child: Material(
         color: UsisaColors.yellow,
         borderRadius: BorderRadius.circular(UsisaRadius.card),
@@ -171,7 +171,7 @@ class _GoldenCard extends StatelessWidget {
           ),
         ),
       ),
-    );
+    ));
   }
 }
 
@@ -187,7 +187,7 @@ class _TopicLinkCard extends StatelessWidget {
     final tt = Theme.of(context).textTheme;
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
-      child: PressScale(
+      child: Semantics(button: true, child: PressScale(
         child: Material(
           color: UsisaColors.surface,
           shape: RoundedRectangleBorder(
@@ -212,7 +212,7 @@ class _TopicLinkCard extends StatelessWidget {
             ),
           ),
         ),
-      ),
+      )),
     );
   }
 }
@@ -226,7 +226,7 @@ class _ReportCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final tt = Theme.of(context).textTheme;
-    return PressScale(
+    return Semantics(button: true, child: PressScale(
       child: Material(
         color: _calloutColor,
         borderRadius: BorderRadius.circular(UsisaRadius.card),
@@ -255,7 +255,7 @@ class _ReportCard extends StatelessWidget {
           ),
         ),
       ),
-    );
+    ));
   }
 }
 

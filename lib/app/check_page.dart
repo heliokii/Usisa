@@ -43,6 +43,7 @@ class Eyebrow extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Text(
     text.toUpperCase(),
+    semanticsLabel: text,
     style: Theme.of(context).textTheme.labelMedium
         ?.copyWith(color: color, fontWeight: FontWeight.w700, letterSpacing: 1.4),
   );
@@ -116,6 +117,7 @@ class PageBar extends StatelessWidget {
         Expanded(
           child: Text(
             AppLocalizations.of(context).pageTagline.toUpperCase(),
+            semanticsLabel: AppLocalizations.of(context).pageTagline,
             textAlign: TextAlign.end,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,

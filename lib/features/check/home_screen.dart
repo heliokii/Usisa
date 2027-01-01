@@ -255,6 +255,7 @@ class _Header extends StatelessWidget {
                           ),
                           child: Text(
                             tagline.toUpperCase(),
+                            semanticsLabel: tagline,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: tt.labelMedium?.copyWith(
@@ -394,7 +395,7 @@ class CheckTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final tt = Theme.of(context).textTheme;
     final (tint, ink) = _colors[kind]!;
-    return PressScale(
+    return Semantics(button: true, child: PressScale(
       child: Material(
         color: tint,
         clipBehavior: Clip.antiAlias,
@@ -434,7 +435,7 @@ class CheckTile extends StatelessWidget {
           ),
         ),
       ),
-    );
+    ));
   }
 }
 

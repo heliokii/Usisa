@@ -170,6 +170,7 @@ class _LaunchSplashState extends State<LaunchSplash> with TickerProviderStateMix
                             opacity: dot,
                             child: Text(
                               l.appTagline.toUpperCase(),
+                              semanticsLabel: l.appTagline,
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 color: Colors.white.withValues(alpha: .85),

@@ -177,7 +177,7 @@ class _EntryCard extends StatelessWidget {
     final tt = Theme.of(context).textTheme;
     final muted = tt.bodyMedium?.copyWith(color: UsisaColors.inkMuted);
     final (color, _, icon) = verdictLooks[entry.result.verdict]!;
-    return PressScale(
+    return Semantics(button: true, child: PressScale(
       child: _Card(
         child: InkWell(
           onTap: onOpen,
@@ -223,6 +223,6 @@ class _EntryCard extends StatelessWidget {
           ),
         ),
       ),
-    );
+    ));
   }
 }

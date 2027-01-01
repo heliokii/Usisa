@@ -82,8 +82,10 @@ class VerdictScreen extends StatelessWidget {
                                     child: Icon(icon, color: Colors.white, size: 44),
                                   ),
                                   const SizedBox(height: 10),
+                                  // Announced when the screen opens, so the answer is heard first.
                                   Semantics(
                                     header: true,
+                                    liveRegion: true,
                                     child: Text(
                                       l.verdictWord(verdict),
                                       style: tt.headlineLarge?.copyWith(color: Colors.white),
