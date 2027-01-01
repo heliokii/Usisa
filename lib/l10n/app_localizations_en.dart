@@ -117,9 +117,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get smsFix => 'Fix';
 
   @override
-  String get comingSoon => 'Coming soon';
-
-  @override
   String aiFindingTitle(String code) {
     String _temp0 = intl.Intl.selectLogic(code, {
       'credential_request': 'Asks for a security secret',
@@ -136,16 +133,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pasteHint => 'Paste the text message here';
-
-  @override
-  String get checkButton => 'Check';
-
-  @override
-  String get screenshotIntro =>
-      'Pick a screenshot of the message. We\'ll read the text for you.';
-
-  @override
-  String get screenshotChoose => 'Choose a screenshot';
 
   @override
   String get screenshotReview => 'Check the text we read and fix any mistakes.';
@@ -307,18 +294,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get askAiLookCloser => 'Ask AI to look closer';
-
-  @override
-  String get aiScanIntro => 'What do you want the AI to look at?';
-
-  @override
-  String get aiScanMessage => 'A message';
-
-  @override
-  String get aiScanLink => 'A link';
-
-  @override
-  String get aiScanScreenshot => 'A screenshot';
 
   @override
   String get aiUnavailable => 'AI couldn\'t look at this right now';

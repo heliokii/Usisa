@@ -290,12 +290,6 @@ abstract class AppLocalizations {
   /// **'Fix'**
   String get smsFix;
 
-  /// No description provided for @comingSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Coming soon'**
-  String get comingSoon;
-
   /// Title for an AI warning sign; codes match server/ai_schema.mjs warningCodes.
   ///
   /// In en, this message translates to:
@@ -307,24 +301,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Paste the text message here'**
   String get pasteHint;
-
-  /// No description provided for @checkButton.
-  ///
-  /// In en, this message translates to:
-  /// **'Check'**
-  String get checkButton;
-
-  /// No description provided for @screenshotIntro.
-  ///
-  /// In en, this message translates to:
-  /// **'Pick a screenshot of the message. We\'ll read the text for you.'**
-  String get screenshotIntro;
-
-  /// No description provided for @screenshotChoose.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose a screenshot'**
-  String get screenshotChoose;
 
   /// No description provided for @screenshotReview.
   ///
@@ -523,30 +499,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ask AI to look closer'**
   String get askAiLookCloser;
-
-  /// No description provided for @aiScanIntro.
-  ///
-  /// In en, this message translates to:
-  /// **'What do you want the AI to look at?'**
-  String get aiScanIntro;
-
-  /// No description provided for @aiScanMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'A message'**
-  String get aiScanMessage;
-
-  /// No description provided for @aiScanLink.
-  ///
-  /// In en, this message translates to:
-  /// **'A link'**
-  String get aiScanLink;
-
-  /// No description provided for @aiScanScreenshot.
-  ///
-  /// In en, this message translates to:
-  /// **'A screenshot'**
-  String get aiScanScreenshot;
 
   /// Label on an AI scan verdict when the AI gave no answer; the verdict comes from the phone and link checks.
   ///

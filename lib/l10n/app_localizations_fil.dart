@@ -117,9 +117,6 @@ class AppLocalizationsFil extends AppLocalizations {
   String get smsFix => 'Ayusin';
 
   @override
-  String get comingSoon => 'Malapit na';
-
-  @override
   String aiFindingTitle(String code) {
     String _temp0 = intl.Intl.selectLogic(code, {
       'credential_request': 'Humihingi ng lihim na pangseguridad',
@@ -136,16 +133,6 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get pasteHint => 'I-paste dito ang text message';
-
-  @override
-  String get checkButton => 'Suriin';
-
-  @override
-  String get screenshotIntro =>
-      'Pumili ng screenshot ng mensahe. Babasahin namin ang text para sa iyo.';
-
-  @override
-  String get screenshotChoose => 'Pumili ng screenshot';
 
   @override
   String get screenshotReview =>
@@ -310,18 +297,6 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get askAiLookCloser => 'Ipasuri nang mas mabuti sa AI';
-
-  @override
-  String get aiScanIntro => 'Ano ang gusto mong tingnan ng AI?';
-
-  @override
-  String get aiScanMessage => 'Isang mensahe';
-
-  @override
-  String get aiScanLink => 'Isang link';
-
-  @override
-  String get aiScanScreenshot => 'Isang screenshot';
 
   @override
   String get aiUnavailable => 'Hindi ito natingnan ng AI ngayon';
